@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something | 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --night: #080b1c;
+  --blue: #9bbcff;
+  --violet: #b6a1ff;
+  --white: #f5f4ff;
+  --muted: #b4b9d3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 10%, #252451 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, #172d55 0%, transparent 45%),
+    var(--night);
+  overflow-x: hidden;
+}
+
+button, input { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 35% 70%, #fff, transparent),
+    radial-gradient(2px 2px at 80% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 65% 15%, #fff, transparent),
+    radial-gradient(2px 2px at 90% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 45% 40%, #fff, transparent);
+  background-size: 230px 230px;
+  opacity: .55;
+  animation: twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; }
+  to { opacity: .75; }
+}
+
+.moon {
+  position: fixed;
+  top: 55px;
+  right: 9%;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #f1edff;
+  box-shadow: 0 0 35px #b9caff, 0 0 90px #829eff55;
+  z-index: 0;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: -8px;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #11152b;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 92%);
+  margin: auto;
+  padding: 65px 0 90px;
+}
+
+
+.page {
+  display: none;
+  min-height: 75vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.page.active {
+  display: flex;
+  animation: pageEnter 0.8s ease both;
+}
+
+.page.leaving {
+  animation: pageExit 0.35s ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--blue);
+  letter-spacing: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(42px, 9vw, 76px);
+  line-height: 1.1;
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: clamp(30px, 6vw, 46px);
+  margin: 0 0 20px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.gradient {
+  background: linear-gradient(100deg, #fff, #a8c5ff, #c4aaff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.card {
+  width: 100%;
+  padding: 28px;
+  margin: 13px 0;
+  text-align: left;
+  border: 1px solid #aabaff25;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #ffffff10, #ffffff04);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 45px #00000020;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #d8d9ff;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.card p { margin: 0; }
+
+.btn {
+  padding: 14px 27px;
+  border-radius: 30px;
+  color: #10152b;
+  font-weight: 700;
+  background: linear-gradient(110deg, #a8caff, #c9b5ff);
+  box-shadow: 0 5px 25px #9ebcff30;
+  transition: .25s;
+  margin: 9px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #9ebcff70;
+}
+
+.btn.secondary {
+  background: #ffffff0d;
+  color: var(--white);
+  border: 1px solid #aabaff50;
+  box-shadow: none;
+}
+
+input {
+  width: min(320px, 90%);
+  padding: 15px;
+  margin: 20px 0 10px;
+  color: white;
+  background: #ffffff0c;
+  border: 1px solid #aabaff55;
+  border-radius: 12px;
+  outline: none;
+  text-align: center;
+}
+
+input:focus { border-color: var(--blue); }
+
+.small {
+  font-size: 12px;
+  color: #929bbd;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tap-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 7vw, 55px);
+  min-height: 80px;
+  color: #d7d4ff;
+  margin: 30px 0;
+}
+
+.choice {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+footer {
+  text-align: center;
+  color: #7e86a8;
+  font-size: 11px;
+  padding-top: 35px;
+}
+
+/* EXTRA PHONE OPTIMISATION */
+@media (max-width: 600px) {
+  main {
+    width: 90%;
+    padding: 45px 0 60px;
+  }
+
+  .page {
+    min-height: 78vh;
+    padding: 25px 0;
+  }
+
+  .moon {
+    width: 48px;
+    height: 48px;
+    top: 25px;
+    right: 7%;
+    opacity: 0.65;
+  }
+
+  .moon::after {
+    width: 48px;
+    height: 48px;
+    left: 15px;
+    top: -5px;
+  }
+
+  .card {
+    padding: 21px;
+    border-radius: 16px;
+  }
+
+  .card p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 14px 22px;
+  }
+
+  input {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .choice {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .choice .btn {
+    flex: 1;
+    min-width: 125px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+<div class="moon"></div>
+<canvas id="fireworks"></canvas>
+
+<main>
+
+<!-- PAGE 1: PASSWORD -->
+<section class="page active" id="page1">
+  <div class="eyebrow">A little midnight surprise</div>
+  <h1 class="gradient">Before we begin...</h1>
+  <p>Some things are better opened with a little secret.</p>
+  <input id="password" type="password" placeholder="Enter the secret password">
+  <button class="btn" onclick="unlock()">Unlock ✦</button>
+  <p id="passwordError" class="small"></p>
+  <p class="small">A tiny surprise, made just for you.</p>
+</section>
+
+<!-- PAGE 2: NEW YEAR -->
+<section class="page" id="page2">
+  <div class="eyebrow">A new chapter begins</div>
+  <h1 class="gradient">Happy New Year<br>2027 ✨</h1>
+  <p>Well, look who's entering another year.</p>
+
+  <div class="card">
+    <h3>To another year...</h3>
+    <p>
+      I hope this year brings you countless reasons to smile,
+      opportunities you never expected, and memories that you'll
+      look back on with a happy heart.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>A little appreciation</h3>
+    <p>
+      Honestly, this year without u this year wouldn't have been
+      such great. You played an MVP role in making it memorable.
+      And I genuinely mean that.
+    </p>
+  </div>
+
+
+<div class="card">
+  <h3>The little moments...</h3>
+  <p>
+    One thing I genuinely like is how we can share moments
+    even though we don't talk that often. I mean, life gets
+    busy, everyone has their own things going on, and that's
+    completely understandable.
+    <br><br>
+    But somehow, whenever we do get to talk or share a moment,
+    it still feels nice. At least that's how I see it.
+    Hehehe. I don't know what you think about it, but that's
+    my side of the story.
+    <br><br>
+    I guess not every friendship needs constant conversations
+    to make its moments meaningful.
+  </p>
+</div>
+
+
+  <div class="card">
+    <h3>One very important matter...</h3>
+    <p>
+      I don't know what have u done to my keychain, I hope its
+      doing good, so keep it safe. 😭
+    </p>
+  </div>
+
+
+<div class="card">
+  <h3>The Ocean incident 😭</h3>
+  <p>
+    And ahhh, remember when you were sick?
+    I obviously bought that Ocean drink for you.
+    <br><br>
+    There were other flavours too, but most of them were
+    either too extreme or unavailable. I saw guava, mango
+    and apple. At first, I thought you might like mango,
+    but since you weren't feeling well, I decided not to
+    get that one.
+    <br><br>
+    I thought the apple one would at least be refreshing
+    for you. And after all that thinking, unfortunately,
+    you made me look like a complete fool. AHHAHAHA.
+    <br><br>
+    And wait a minute... when I actually gave it to you,
+    WHY WERE YOU TRYING TO RUN AWAY???
+    Hahahaha, silly.
+    <br><br>
+    I still find that whole incident funny.
+  </p>
+</div>
+
+
+<div class="card">
+  <h3>The WhatsApp font incident 😂</h3>
+  <p>
+    And how can I forget the way you suddenly changed your
+    font style while chatting on WhatsApp after I gave you
+    that keychain? HAHAHA.
+    <br><br>
+    I could tell you were happy, but the sudden font change
+    was something else entirely. 😭
+    <br><br>
+    I don't know why, but that little reaction stayed in
+    my memory. Sometimes the smallest reactions become
+    the funniest memories.
+  </p>
+</div>
+
+
+  <div class="card">
+    <h3>A little wish</h3>
+    <p>
+      Wherever u go, may that moon Luonnotar guide u in every
+      path, in every field of life. May things work out for you,
+      even the ones you haven't told anyone about yet.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>And finally...</h3>
+    <p>
+      I hope 2027 treats you kindly. Keep being yourself,
+      keep growing, and don't forget how much your presence
+      can mean to someone.
+    </p>
+  </div>
+
+  <button class="btn" onclick="go(3)">Ohhh, 1 thing left out... →</button>
+</section>
+
+<!-- PAGE 3: SHY CONFESSION -->
+<section class="page" id="page3">
+  <div class="eyebrow">Wait... before you go</div>
+  <h2>There's actually something else.</h2>
+  <p>I've been trying to say this...</p>
+  <div class="tap-text" id="shyText">I...</div>
+  <button class="btn" id="nextShy" onclick="nextLine()">Tap here</button>
+</section>
+
+<!-- PAGE 4: THE REVEAL -->
+<section class="page" id="page4">
+  <div class="eyebrow">Okay. Here goes nothing.</div>
+  <h1 class="gradient">I LIKE YOU.</h1>
+  <p>
+    And that's the thing I wanted to tell you.
+    No dramatic explanation, no hidden meaning.
+    Just something I've wanted to be honest about.
+  </p>
+
+  <div class="card">
+    <h3>One thing, though.</h3>
+    <p>
+      Please don't feel pressured to say yes. You don't owe me
+      that answer, and I don't want you to choose something
+      just because you're worried about my feelings.
+      If you would rather stay friends, that's okay too.
+      I'd rather have an honest answer than an answer you
+      don't really mean.
+    </p>
+  </div>
+
+  <p>So... what do you think?</p>
+  <div class="choice">
+    <button class="btn" onclick="choose('ACCEPT')">ACCEPT ♡</button>
+    <button class="btn secondary" onclick="choose('REJECT')">REJECT</button>
+  </div>
+</section>
+
+<!-- PAGE 5: CONFIRM HER CHOICE -->
+<section class="page" id="page5">
+  <div class="eyebrow">Just making sure</div>
+  <h2 id="confirmTitle">Your answer</h2>
+  <p id="confirmText"></p>
+  <div class="choice">
+    <button class="btn" onclick="confirmAnswer()">Yes, that's my answer</button>
+    <button class="btn secondary" onclick="go(4)">Go back</button>
+  </div>
+</section>
+
+<!-- PAGE 6: RESULT -->
+<section class="page" id="page6">
+  <div class="eyebrow">Thank you for being honest</div>
+  <h1 class="gradient" id="resultTitle">Thank you.</h1>
+  <p id="resultText"></p>
+  <div class="card">
+    <h3>One last thing...</h3>
+    <p>
+      Whatever happens, I hope your 2027 is full of happiness,
+      good people, and beautiful memories. Take care. ✦
+    </p>
+  </div>
+  <button class="btn" onclick="shareAnswer()">Share your answer with me</button>
+  <p class="small" id="shareStatus">
+    Sharing is optional. Nothing is sent automatically.
+  </p>
+</section>
+
+<footer>Made with a little courage · 2027</footer>
+</main>
+
+<script>
+const SECRET = "MIDNIGHT2027";
+
+
+function go(number) {
+  const current = document.querySelector(".page.active");
+  const next = document.getElementById("page" + number);
+
+  if (!next || current === next) return;
+
+  if (current) {
+    current.classList.add("leaving");
+
+    setTimeout(() => {
+      current.classList.remove("active", "leaving");
+      next.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 350);
+  } else {
+    next.classList.add("active");
+  }
+}
+
+
+function unlock() {
+  const entered = document.getElementById("password").value;
+  if (entered === SECRET) {
+    go(2);
+    fireworks();
+  } else {
+    document.getElementById("passwordError").textContent =
+      "Hmm... that's not the one. Try again.";
+  }
+}
+
+const shyLines = [
+  "I...",
+  "I... um...",
+  "Just don't slap me okay 😭",
+  "I...",
+  "I...",
+  "I... just want to say u r the best friend i have ever met in my life.",
+  "I have never got such an experience like this as a bestfriend.",
+  "Is this what bestie is? Perhaps."
+];
+
+let shyIndex = 0;
+
+function nextLine() {
+  const text = document.getElementById("shyText");
+  const button = document.getElementById("nextShy");
+
+  if (shyIndex < shyLines.length - 1) {
+    shyIndex++;
+    text.textContent = shyLines[shyIndex];
+  } else {
+    button.textContent = "Okay, one final thing...";
+    button.onclick = () => go(4);
+  }
+}
+
+let selectedAnswer = "";
+
+function choose(answer) {
+  selectedAnswer = answer;
+
+  document.getElementById("confirmTitle").textContent =
+    "You chose " + answer + ".";
+  document.getElementById("confirmText").textContent =
+    "Just checking: is " + answer.toLowerCase() +
+    " really your answer? You can go back if you want to change it.";
+
+  go(5);
+}
+
+function confirmAnswer() {
+  go(6);
+
+  if (selectedAnswer === "ACCEPT") {
+    document.getElementById("resultTitle").textContent = "Wait... REALLY? ♡";
+    document.getElementById("resultText").textContent =
+      "I honestly didn't expect this. Thank you for making my day.";
+  } else {
+    document.getElementById("resultTitle").textContent = "It's okay. ♡";
+    document.getElementById("resultText").textContent =
+      "Thank you for being honest with me. I respect your answer, and I hope we can keep the good memories.";
+  }
+}
+
+async function shareAnswer() {
+  const message =
+    "My answer to your New Year 2027 page is: " + selectedAnswer + ".";
+
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: "My answer", text: message });
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(message);
+      document.getElementById("shareStatus").textContent =
+        "Copied! You can paste your answer into a message.";
+    } else {
+      document.getElementById("shareStatus").textContent =
+        "Please send your answer in a message: " + selectedAnswer;
+    }
+  } catch (error) {
+    document.getElementById("shareStatus").textContent =
+      "You can message your answer directly: " + selectedAnswer;
+  }
+}
+
+/* SIMPLE FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function burst(x, y) {
+  for (let i = 0; i < 45; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 70,
+      hue: Math.random() * 80 + 190
+    });
+  }
+}
+
+function fireworks() {
+  burst(
+    Math.random() * canvas.width,
+    Math.random() * canvas.height * .5
+  );
+  setTimeout(() => burst(canvas.width * .25, canvas.height * .3), 500);
+  setTimeout(() => burst(canvas.width * .75, canvas.height * .35), 1000);
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, index) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .025;
+    p.life--;
+
+    ctx.fillStyle = `hsla(${p.hue}, 100%, 75%, ${p.life / 70})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(index, 1);
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
